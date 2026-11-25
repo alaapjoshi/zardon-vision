@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		968ED6132A0FFF1000B98AF0 /* Zardon_VisionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968ED6122A0FFF1000B98AF0 /* Zardon_VisionApp.swift */; };
 		968ED6152A0FFF1000B98AF0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968ED6142A0FFF1000B98AF0 /* ContentView.swift */; };
+		A81D5E162C034A0396173B90 /* VoiceCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = A81D5E152C034A0396173B90 /* VoiceCommands.swift */; };
 		968ED6172A0FFF1100B98AF0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 968ED6162A0FFF1100B98AF0 /* Assets.xcassets */; };
 		968ED61A2A0FFF1100B98AF0 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 968ED6192A0FFF1100B98AF0 /* Preview Assets.xcassets */; };
 		968ED6262A0FFFB900B98AF0 /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968ED6252A0FFFB900B98AF0 /* CameraView.swift */; };
@@ -28,6 +29,7 @@
 		968ED60F2A0FFF1000B98AF0 /* Zardon Vision.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Zardon Vision.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		968ED6122A0FFF1000B98AF0 /* Zardon_VisionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Zardon_VisionApp.swift; sourceTree = "<group>"; };
 		968ED6142A0FFF1000B98AF0 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A81D5E152C034A0396173B90 /* VoiceCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceCommands.swift; sourceTree = "<group>"; };
 		968ED6162A0FFF1100B98AF0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		968ED6192A0FFF1100B98AF0 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		968ED6252A0FFFB900B98AF0 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
@@ -81,6 +83,7 @@
 				968ED6202A0FFF4C00B98AF0 /* Describe */,
 				968ED6122A0FFF1000B98AF0 /* Zardon_VisionApp.swift */,
 				968ED6142A0FFF1000B98AF0 /* ContentView.swift */,
+				A81D5E152C034A0396173B90 /* VoiceCommands.swift */,
 				968ED6162A0FFF1100B98AF0 /* Assets.xcassets */,
 				968ED6182A0FFF1100B98AF0 /* Preview Content */,
 			);
@@ -225,6 +228,7 @@
 				968ED6262A0FFFB900B98AF0 /* CameraView.swift in Sources */,
 				968ED6282A0FFFFA00B98AF0 /* DescribeView.swift in Sources */,
 				968ED6152A0FFF1000B98AF0 /* ContentView.swift in Sources */,
+				A81D5E162C034A0396173B90 /* VoiceCommands.swift in Sources */,
 				968ED6342A1000B200B98AF0 /* Model.swift in Sources */,
 				968ED62A2A10002200B98AF0 /* HomeView.swift in Sources */,
 				968ED6322A1000A500B98AF0 /* TextRecognition.swift in Sources */,
@@ -363,6 +367,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Used for Text + Object detection(If you're reading this you are cool)";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Zardon Vision uses the microphone to listen for voice commands you start from Home.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Zardon Vision recognizes spoken commands to switch between its accessibility tools.";
 				INFOPLIST_KEY_NSSiriUsageDescription = "Used for Siri Commands";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -395,6 +401,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Used for Text + Object detection(If you're reading this you are cool)";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Zardon Vision uses the microphone to listen for voice commands you start from Home.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Zardon Vision recognizes spoken commands to switch between its accessibility tools.";
 				INFOPLIST_KEY_NSSiriUsageDescription = "Used for Siri Commands";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

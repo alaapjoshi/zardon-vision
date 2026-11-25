@@ -11,6 +11,13 @@ import Intents
 
 
 struct HomeView: View {
+    @ObservedObject var voiceCommands: VoiceCommands
+    let openTab: (VisionTab) -> Void
+
+    private var microphoneLabel: String {
+        voiceCommands.isEnabled ? "Stop listening" : "Start listening"
+    }
+
     let gradient = Gradient(colors: [.red, .yellow, .green, .blue, .purple, .red])
     
     let message = "Welcome to Zardon Vision, "
@@ -76,6 +83,21 @@ struct HomeView: View {
                                 .multilineTextAlignment(.center)
                                 .padding()
                                 .frame(maxWidth: .infinity)
+                            Button {
+                                voiceCommands.toggle(open: openTab)
+                            } label: {
+                                Label(microphoneLabel, systemImage: voiceCommands.isEnabled ? "mic.slash.fill" : "mic.fill")
+                                    .font(.title2.weight(.bold))
+                                    .multilineTextAlignment(.center)
+                                    .padding()
+                                    .frame(maxWidth: .infinity, minHeight: 64)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(.indigo)
+                            .accessibilityLabel(Text(microphoneLabel))
+                            .padding(.horizontal)
+                            .padding(.bottom, 12)
+
                             ZStack {
                                 Button(action: {
                                     speak(panicMessage)
@@ -281,7 +303,7 @@ struct HomeView: View {
             }
             }
         .onAppear {
-            speak(message)
+            if !voiceCommands.isEnabled { speak(message) }
         }
 
 
@@ -292,6 +314,6 @@ struct HomeView: View {
         
 struct HomeView_Previews: PreviewProvider {
     static var previews: some View {
-        HomeView()
+        HomeView(voiceCommands: VoiceCommands(), openTab: { _ in })
     }
 }

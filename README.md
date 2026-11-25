@@ -16,6 +16,20 @@ People with low vision often need help with everyday tasks like reading a page o
 - Announces each screen with text-to-speech when it opens.
 - Offers a panic button and quick-launch shortcuts to apps like Uber and Uber Eats from the home screen.
 
+## Voice control
+
+On Home, activate the large **Start listening** microphone button and allow speech recognition and microphone access. After the “Listening” confirmation, say one of these English commands:
+
+| Say | Opens |
+|---|---|
+| “Read text” or “Read” | Text reader |
+| “Describe” or “What's in front of me” | Scene description |
+| “Depth” or “How far” | Depth perception |
+| “Faces” or “Who is this” | Facial recognition |
+| “Home” | Home |
+
+The app confirms each command aloud and posts a VoiceOver announcement. Listening resumes after navigation. Say **“Stop listening”** from any tab or activate **Stop listening** on Home. Apple Speech processes commands on device where supported and may require a connection elsewhere. If access is denied, an announcement explains why and the regular controls remain available.
+
 ## Gallery
 <table>
   <tr>
