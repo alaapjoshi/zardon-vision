@@ -5,315 +5,175 @@
 //  Created by Alaap Joshi on 5/13/23.
 //
 
-import SwiftUI
 import AVFoundation
-import Intents
-
+import SwiftUI
 
 struct HomeView: View {
-    @ObservedObject var voiceCommands: VoiceCommands
-    let openTab: (VisionTab) -> Void
+  @ObservedObject var voiceCommands: VoiceCommands
+  let openTab: (VisionTab) -> Void
+  @State private var showsQuickApps = false
+  private let synthesizer = AVSpeechSynthesizer()
 
-    private var microphoneLabel: String {
-        voiceCommands.isEnabled ? "Stop listening" : "Start listening"
-    }
+  private var microphoneLabel: String {
+    voiceCommands.isEnabled ? "Stop listening" : "Start listening"
+  }
 
-    let gradient = Gradient(colors: [.red, .yellow, .green, .blue, .purple, .red])
-    
-    let message = "Welcome to Zardon Vision, "
-    var deviceWidth: CGFloat {
-        UIScreen.main.bounds.width
-    }
-    
-    var deviceHeight: CGFloat {
-        UIScreen.main.bounds.height
-    }
-    @State private var showDropdown = false
-    let synthesizer = AVSpeechSynthesizer()
+  var body: some View {
+    NavigationView {
+      VStack {
+        profileHeader
+        VStack {
+          ScrollView {
+            Text("Help Like You've Never Experienced Before")
+              .font(.title.bold())
+              .multilineTextAlignment(.center)
+              .padding()
+              .frame(maxWidth: .infinity)
 
-    
-    let panicMessage = "CLICK AGAIN TO CANCEL" //ADD MESSAGE FOR WHEN APP OPENS
-    let panicMessage2 = "ALERTING FAMILY MEMBERS AND CALLING HOSPITAL" //ADD MESSAGE FOR WHEN APP OPENS
+            Button {
+              voiceCommands.toggle(open: openTab)
+            } label: {
+              Label(
+                microphoneLabel,
+                systemImage: voiceCommands.isEnabled ? "mic.slash.fill" : "mic.fill"
+              )
+              .font(.title2.bold())
+              .multilineTextAlignment(.center)
+              .padding()
+              .frame(maxWidth: .infinity, minHeight: 64)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(AppTheme.accent)
+            .accessibilityLabel(Text(microphoneLabel))
+            .padding(.horizontal)
+            .padding(.bottom, AppTheme.spacing)
 
-    func speak(_ message: String) {
-        let utterance = AVSpeechUtterance(string: message)
-        synthesizer.speak(utterance)
-    }
-    @State private var isDropdownVisible = false
-    @State private var showWelcomeView = false
-    
-    
-    var body: some View {
-        NavigationView {
+            actionRow {
+              Button(action: announcePanic) {
+                HomeActionLabel(title: "PANIC", color: AppTheme.danger)
+              }
+            }
+            Spacer(minLength: 20).frame(height: 20)
+            actionRow {
+              NavigationLink(destination: TextView()) {
+                HomeActionLabel(title: "Text Recognition")
+              }
+            }
+            Spacer(minLength: 20).frame(height: 20)
+            actionRow {
+              NavigationLink(destination: DescribeView()) {
+                HomeActionLabel(title: "Object Recognition")
+              }
+            }
+            Spacer(minLength: 14).frame(height: 14)
+            actionRow {
+              NavigationLink(destination: FacetimeView()) {
+                HomeActionLabel(title: "Human Help Center")
+              }
+            }
+            Spacer(minLength: 20).frame(height: 20)
             VStack {
-                    HStack{
-                        Image(systemName: "person.crop.circle.fill")
-                            .resizable()
-                            .frame(width: 50, height: 50)
-                            .clipShape(Circle())
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding([.top, .leading], 20)
+              Button {
+                showsQuickApps.toggle()
+                speak("QUICK APPS")
+              } label: {
+                HomeActionLabel(title: "QUICK APPS", inset: 50)
+              }
 
-                            .overlay(
-                                Text("Morning!")
-                                    .position(x: 120, y: 27) // adjust position here
-                                    .foregroundStyle(.gray)
-                            )
-                            .overlay(
-                                Text("Daniel Brown")
-                                    .position(x: 140, y: 55) // adjust position here
-                                    .foregroundStyle(.black)
-                                    .font(.system(size: 20))
-                            )
-                        
-                            .overlay (
-                                Image(systemName: "bell")
-                                    .font(.system(size: 30.0))
-                                    .position(x: 330, y: 42)
-                                    .foregroundStyle(.gray)
-                                
-                            )
-                    }
-
-                    VStack {
-                        ScrollView {
-                            Text("Help Like You've Never Experienced Before")
-                                .font(.title)
-                                .fontWeight(.bold)
-                                .multilineTextAlignment(.center)
-                                .padding()
-                                .frame(maxWidth: .infinity)
-                            Button {
-                                voiceCommands.toggle(open: openTab)
-                            } label: {
-                                Label(microphoneLabel, systemImage: voiceCommands.isEnabled ? "mic.slash.fill" : "mic.fill")
-                                    .font(.title2.weight(.bold))
-                                    .multilineTextAlignment(.center)
-                                    .padding()
-                                    .frame(maxWidth: .infinity, minHeight: 64)
-                            }
-                            .buttonStyle(.borderedProminent)
-                            .tint(.indigo)
-                            .accessibilityLabel(Text(microphoneLabel))
-                            .padding(.horizontal)
-                            .padding(.bottom, 12)
-
-                            ZStack {
-                                Button(action: {
-                                    speak(panicMessage)
-                                    let seconds = 5.0
-                                    DispatchQueue.main.asyncAfter(deadline: .now() + seconds) {
-                                        speak(panicMessage2)
-                                    }
-                                }) {
-                                    Text("PANIC")
-                                        .font(.largeTitle)
-                                        .padding(20)
-                                        .frame(maxWidth: .infinity, maxHeight: 60)
-                                        .background(Color.red)
-                                        .foregroundColor(.white)
-                                        .cornerRadius(10)
-                                        .contentShape(Rectangle())
-                                }
-                                
-                                Rectangle()
-                                    .opacity(0.01)
-                                    .frame(maxWidth: .infinity, maxHeight: 60)
-                                    .padding(EdgeInsets(top: 0, leading: 20, bottom: 30, trailing: 20))
-                            }
-                            HStack {
-                                
-                            }
-                            .padding(10)
-                            
-                            ZStack {
-                                NavigationLink(destination: TextView()) {
-                                    Text("Text Recognition")
-                                        .font(.largeTitle)
-                                        .padding(20)
-                                        .frame(maxWidth: .infinity, maxHeight: 60)
-                                        .background(Color.red)
-                                        .foregroundColor(.white)
-                                        .cornerRadius(10)
-                                        .contentShape(Rectangle())
-
-                                }
-                                
-                                Rectangle()
-                                    .opacity(0.01)
-                                    .frame(maxWidth: .infinity, maxHeight: 60)
-                                    .padding(EdgeInsets(top: 0, leading: 20, bottom: 30, trailing: 20))
-                            }
-                            HStack {
-                                
-                            }
-                            .padding(10)
-                            
-                            ZStack {
-                                NavigationLink(destination: DescribeView()) {
-                                    Text("Object Recognition")
-                                        .font(.largeTitle)
-                                        .padding(20)
-                                        .frame(maxWidth: .infinity, maxHeight: 60)
-                                        .background(Color.red)
-                                        .foregroundColor(.white)
-                                        .cornerRadius(10)
-                                        .contentShape(Rectangle())
-                                }
-
-                                
-                                Rectangle()
-                                    .opacity(0.01)
-                                    .frame(maxWidth: .infinity, maxHeight: 60)
-                                    .padding(EdgeInsets(top: 0, leading: 20, bottom: 30, trailing: 20))
-                            }
-                            HStack {
-                                
-                            }
-                            .padding(7)
-                            
-                            
-                            ZStack {
-                                NavigationLink(destination: FacetimeView()) {
-                                    Text("Human Help Center")
-                                        .font(.largeTitle)
-                                        .padding(20)
-                                        .frame(maxWidth: .infinity, maxHeight: 60)
-                                        .background(Color.red)
-                                        .foregroundColor(.white)
-                                        .cornerRadius(10)
-                                        .contentShape(Rectangle())
-                                }
-                                
-                                Rectangle()
-                                    .opacity(0.01)
-                                    .frame(maxWidth: .infinity, maxHeight: 60)
-                                    .padding(EdgeInsets(top: 0, leading: 20, bottom: 30, trailing: 20))
-                            }
-                            HStack {
-                                
-                            }
-                            .padding(10)
-                            
-                            
-                            VStack {
-                                Button(action: {
-                                    isDropdownVisible.toggle()
-                                    speak("QUICK APPS")
-                                }) {
-                                    Text("QUICK APPS")
-                                        .font(.largeTitle)
-                                        .padding(50)
-                                        .frame(maxWidth: .infinity, maxHeight: 60)
-                                        .background(Color.blue)
-                                        .foregroundColor(.white)
-                                        .cornerRadius(10)
-                                }
-                                
-                                if isDropdownVisible {
-                                    VStack {
-                                        HStack {
-                                            Button("Uber") {
-                                                speak("Opening Uber")
-                                                if let url = URL(string: "uber://") {
-                                                        UIApplication.shared.open(url, options: [:], completionHandler: nil)
-                                                    }
-                                            }
-                                            .font(.headline)
-                                            .padding()
-                                            .background(Color.black)
-                                            .foregroundColor(.white)
-                                            .cornerRadius(10)
-                                            
-                                            Button("Dominoes") {
-                                                speak("Opening Dominoes")
-
-                                                if let url = URL(string: "Domino's Pizza USA://") {
-                                                        UIApplication.shared.open(url, options: [:], completionHandler: nil)
-                                                    }
-                                            }
-                                            .font(.headline)
-                                            .padding()
-                                            .background(Color.red)
-                                            .foregroundColor(.blue)
-                                            .cornerRadius(10)
-                                            
-                                            .padding()
-                                        }
-                                        HStack {
-                                            Button("Uber Eats") {
-                                                speak("Uber Eats")
-                                                if let url = URL(string: "Uber Eats: Food Delivery://") {
-                                                        UIApplication.shared.open(url, options: [:], completionHandler: nil)
-                                                    }
-                                            }
-                                            .font(.headline)
-                                            .padding()
-                                            .background(Color.black)
-                                            .foregroundColor(.green)
-                                            .cornerRadius(10)
-                                            
-                                            Button("Customize \(Image(systemName: "star"))") {
-                                                if let url = URL(string: "Google://") {
-                                                        UIApplication.shared.open(url, options: [:], completionHandler: nil)
-                                                    }
-                                            }
-                                            .font(.headline)
-                                            .padding()
-                                            .background(Color.yellow)
-                                            .foregroundColor(.white)
-                                            .cornerRadius(10)
-                                            
-                                            .padding()
-                                        }
-                                        
-                                        HStack {
-                                            Button("Customize \(Image(systemName: "star"))") {
-                                                if let url = URL(string: "Google://") {
-                                                        UIApplication.shared.open(url, options: [:], completionHandler: nil)
-                                                    }
-                                            }
-                                            .font(.headline)
-                                            .padding()
-                                            .background(Color.yellow)
-                                            .foregroundColor(.white)
-                                            .cornerRadius(10)
-                                            
-                                            
-                                        }
-                                        
-                                    }
-                                }
-                            }
-
-                            .navigationBarTitle("Zardon Vision")
-                                .font(.title)
-                                .multilineTextAlignment(.center)
-                                .padding()
-                                .frame(maxWidth: .infinity)
-                            
-                            
-                        }
-                        
-                    }
-                }
-                
-            HStack {
-                Spacer()
+              if showsQuickApps {
+                QuickAppsView(speak: speak)
+              }
             }
-            }
-        .onAppear {
-            if !voiceCommands.isEnabled { speak(message) }
+            .navigationBarTitle("Zardon Vision")
+            .font(.title)
+            .multilineTextAlignment(.center)
+            .padding()
+            .frame(maxWidth: .infinity)
+          }
         }
+      }
+      HStack {
+        Spacer()
+      }
+    }
+    .onAppear {
+      if !voiceCommands.isEnabled { speak("Welcome to Zardon Vision, ") }
+    }
+  }
 
+  private var profileHeader: some View {
+    HStack {
+      Image(systemName: "person.crop.circle.fill")
+        .resizable()
+        .frame(width: 50, height: 50)
+        .clipShape(Circle())
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding([.top, .leading], 20)
 
+        .overlay(
+          Text("Morning!")
+            .position(x: 120, y: 27)
+            .foregroundStyle(.secondary)
+        )
+        .overlay(
+          Text("Daniel Brown")
+            .position(x: 140, y: 55)
+            .foregroundStyle(.primary)
+            .font(.system(size: 20))
+        )
 
+        .overlay(
+          Image(systemName: "bell")
+            .font(.system(size: 30.0))
+            .position(x: 330, y: 42)
+            .foregroundStyle(.secondary)
+
+        )
     }
 
+  }
+
+  private func actionRow<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+    ZStack {
+      content()
+      Rectangle()
+        .opacity(0.01)
+        .frame(maxWidth: .infinity, maxHeight: AppTheme.actionHeight)
+        .padding(EdgeInsets(top: 0, leading: 20, bottom: 30, trailing: 20))
+    }
+  }
+
+  private func announcePanic() {
+    speak("CLICK AGAIN TO CANCEL")
+    DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+      speak("ALERTING FAMILY MEMBERS AND CALLING HOSPITAL")
+    }
+  }
+
+  private func speak(_ message: String) {
+    synthesizer.speak(AVSpeechUtterance(string: message))
+  }
 }
-        
+
+private struct HomeActionLabel: View {
+  let title: String
+  var color = AppTheme.accent
+  var inset: CGFloat = 20
+
+  var body: some View {
+    Text(title)
+      .font(.title2.weight(.semibold))
+      .padding(inset)
+      .frame(maxWidth: .infinity, maxHeight: AppTheme.actionHeight)
+      .background(color)
+      .foregroundStyle(.white)
+      .cornerRadius(AppTheme.radius)
+      .contentShape(Rectangle())
+  }
+}
+
 struct HomeView_Previews: PreviewProvider {
-    static var previews: some View {
-        HomeView(voiceCommands: VoiceCommands(), openTab: { _ in })
-    }
+  static var previews: some View {
+    HomeView(voiceCommands: VoiceCommands(), openTab: { _ in })
+  }
 }

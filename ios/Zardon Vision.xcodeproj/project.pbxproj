@@ -23,6 +23,8 @@
 		968ED6382A1000CD00B98AF0 /* TextPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968ED6372A1000CD00B98AF0 /* TextPreviewView.swift */; };
 		9693857A2A10214400820B05 /* FacialReconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969385792A10214400820B05 /* FacialReconView.swift */; };
 		969385802A102BD400820B05 /* DepthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9693857F2A102BD400820B05 /* DepthView.swift */; };
+		731DA3120EAA4DC3B93E0002 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 731DA3120EAA4DC3B93E0001 /* AppTheme.swift */; };
+		731DA3120EAA4DC3B93E0012 /* QuickAppsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 731DA3120EAA4DC3B93E0011 /* QuickAppsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,6 +45,8 @@
 		968ED6372A1000CD00B98AF0 /* TextPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextPreviewView.swift; sourceTree = "<group>"; };
 		969385792A10214400820B05 /* FacialReconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FacialReconView.swift; sourceTree = "<group>"; };
 		9693857F2A102BD400820B05 /* DepthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthView.swift; sourceTree = "<group>"; };
+		731DA3120EAA4DC3B93E0001 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
+		731DA3120EAA4DC3B93E0011 /* QuickAppsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAppsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -83,6 +87,7 @@
 				968ED6202A0FFF4C00B98AF0 /* Describe */,
 				968ED6122A0FFF1000B98AF0 /* Zardon_VisionApp.swift */,
 				968ED6142A0FFF1000B98AF0 /* ContentView.swift */,
+				731DA3120EAA4DC3B93E0001 /* AppTheme.swift */,
 				A81D5E152C034A0396173B90 /* VoiceCommands.swift */,
 				968ED6162A0FFF1100B98AF0 /* Assets.xcassets */,
 				968ED6182A0FFF1100B98AF0 /* Preview Content */,
@@ -123,6 +128,7 @@
 			isa = PBXGroup;
 			children = (
 				968ED6292A10002200B98AF0 /* HomeView.swift */,
+				731DA3120EAA4DC3B93E0011 /* QuickAppsView.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -228,9 +234,11 @@
 				968ED6262A0FFFB900B98AF0 /* CameraView.swift in Sources */,
 				968ED6282A0FFFFA00B98AF0 /* DescribeView.swift in Sources */,
 				968ED6152A0FFF1000B98AF0 /* ContentView.swift in Sources */,
+				731DA3120EAA4DC3B93E0002 /* AppTheme.swift in Sources */,
 				A81D5E162C034A0396173B90 /* VoiceCommands.swift in Sources */,
 				968ED6342A1000B200B98AF0 /* Model.swift in Sources */,
 				968ED62A2A10002200B98AF0 /* HomeView.swift in Sources */,
+				731DA3120EAA4DC3B93E0012 /* QuickAppsView.swift in Sources */,
 				968ED6322A1000A500B98AF0 /* TextRecognition.swift in Sources */,
 				968ED6362A1000C100B98AF0 /* ScannerView.swift in Sources */,
 				968ED6382A1000CD00B98AF0 /* TextPreviewView.swift in Sources */,

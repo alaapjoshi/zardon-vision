@@ -5,90 +5,96 @@
 //  Created by Alaap Joshi on 5/13/23.
 //
 
-import SwiftUI
 import AVFoundation
+import SwiftUI
 
 struct TextView: View {
-    let synthesizer = AVSpeechSynthesizer()
-    func speak(_ message: String) {
-        let utterance = AVSpeechUtterance(string: message)
-        synthesizer.speak(utterance)
-    }
-    @ObservedObject var recognizedContent = RecognizedContent()
-        @State private var showScanner = false
-        @State private var isRecognizing = false
-        
-        var body: some View {
-            NavigationView {
-                ZStack(alignment: .bottom) {
-                    List(recognizedContent.items, id: \.id) { textItem in
-                        NavigationLink(destination: TextPreviewView(text: textItem.text)) {
-                            Text(String(textItem.text.prefix(50)).appending("..."))
-                        }
-                    }
-                    
-                    
-                    if isRecognizing {
-                        ProgressView()
-                            .progressViewStyle(CircularProgressViewStyle(tint: Color(UIColor.systemIndigo)))
-                            .padding(.bottom, 20)
-                    }
-                    
-                }
+  let synthesizer = AVSpeechSynthesizer()
+  func speak(_ message: String) {
+    let utterance = AVSpeechUtterance(string: message)
+    synthesizer.speak(utterance)
+  }
+  @ObservedObject var recognizedContent = RecognizedContent()
+  @State private var showScanner = false
+  @State private var isRecognizing = false
 
-                .navigationTitle("Text Scanner")
-                .navigationBarItems(trailing: Button(action: {
-                    guard !isRecognizing else { return }
-                    showScanner = true
-                }, label: {
-                    HStack {
-                        Image(systemName: "doc.text.viewfinder")
-                            .renderingMode(.template)
-                            .foregroundColor(.white)
-                        
-                        Text("Scan")
-                            .foregroundColor(.white)
-                    }
-                    .onAppear {
-                        speak("Text Recognition")
-                    }
-                    .padding(.horizontal, 16)
-                    .frame(height: 36)
-                    .background(Color(UIColor.systemIndigo))
-                    .cornerRadius(18)
-                }))
-            }
-            .sheet(isPresented: $showScanner, content: {
-                ScannerView { result in
-                    switch result {
-                        case .success(let scannedImages):
-                            isRecognizing = true
-                            
-                            TextRecognition(scannedImages: scannedImages,
-                                            recognizedContent: recognizedContent) {
-                                // Text recognition is finished, hide the progress indicator.
-                                isRecognizing = false
-                            }
-                            .recognizeText()
-                            
-                        case .failure(let error):
-                            print(error.localizedDescription)
-                    }
-                    
-                    showScanner = false
-                    
-                } didCancelScanning: {
-                    // Dismiss the scanner controller and the sheet.
-                    showScanner = false
-                }
-            })
-            
+  var body: some View {
+    NavigationView {
+      ZStack(alignment: .bottom) {
+        List(recognizedContent.items, id: \.id) { textItem in
+          NavigationLink(destination: TextPreviewView(text: textItem.text)) {
+            Text(String(textItem.text.prefix(50)).appending("..."))
+          }
         }
+
+        if isRecognizing {
+          ProgressView()
+            .progressViewStyle(CircularProgressViewStyle(tint: AppTheme.accent))
+            .padding(.bottom, 20)
+        }
+
+      }
+
+      .navigationTitle("Text Scanner")
+      .navigationBarItems(
+        trailing: Button(
+          action: {
+            guard !isRecognizing else { return }
+            showScanner = true
+          },
+          label: {
+            HStack {
+              Image(systemName: "doc.text.viewfinder")
+                .renderingMode(.template)
+                .foregroundColor(.white)
+
+              Text("Scan")
+                .foregroundColor(.white)
+            }
+            .onAppear {
+              speak("Text Recognition")
+            }
+            .padding(.horizontal, 16)
+            .frame(height: 36)
+            .background(AppTheme.accent)
+            .cornerRadius(18)
+          }))
+    }
+    .sheet(
+      isPresented: $showScanner,
+      content: {
+        ScannerView { result in
+          switch result {
+          case .success(let scannedImages):
+            isRecognizing = true
+
+            TextRecognition(
+              scannedImages: scannedImages,
+              recognizedContent: recognizedContent
+            ) {
+              // Text recognition is finished, hide the progress indicator.
+              isRecognizing = false
+            }
+            .recognizeText()
+
+          case .failure:
+            break
+          }
+
+          showScanner = false
+
+        } didCancelScanning: {
+          // Dismiss the scanner controller and the sheet.
+          showScanner = false
+        }
+      })
+
+  }
 
 }
 
 struct TextView_Previews: PreviewProvider {
-    static var previews: some View {
-        TextView()
-    }
+  static var previews: some View {
+    TextView()
+  }
 }

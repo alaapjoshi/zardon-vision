@@ -1,121 +1,94 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="style.css">
   <title>Zardon Vision</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Akshar&family=Quicksand:wght@300&family=Rubik&display=swap"
-    rel="stylesheet">
 </head>
 
-<div class="header">
+<body>
+  <header class="header">
+    <div class="inner-header">
+      <h1>Zardon Vision</h1>
+    </div>
 
-  <!--Content before waves-->
-  <div class="inner-header flex">
-    <!--Just the logo.. Don't mind this-->
-    <path fill="#FFFFFF" stroke="#000000" stroke-width="10" stroke-miterlimit="10" d="M57,283" />
-    <g>
-      <path fill="#fff"
-        d="M250.4,0.8C112.7,0.8,1,112.4,1,250.2c0,137.7,111.7,249.4,249.4,249.4c137.7,0,249.4-111.7,249.4-249.4
-    C499.8,112.4,388.1,0.8,250.4,0.8z M383.8,326.3c-62,0-101.4-14.1-117.6-46.3c-17.1-34.1-2.3-75.4,13.2-104.1
-    c-22.4,3-38.4,9.2-47.8,18.3c-11.2,10.9-13.6,26.7-16.3,45c-3.1,20.8-6.6,44.4-25.3,62.4c-19.8,19.1-51.6,26.9-100.2,24.6l1.8-39.7		c35.9,1.6,59.7-2.9,70.8-13.6c8.9-8.6,11.1-22.9,13.5-39.6c6.3-42,14.8-99.4,141.4-99.4h41L333,166c-12.6,16-45.4,68.2-31.2,96.2	c9.2,18.3,41.5,25.6,91.2,24.2l1.1,39.8C390.5,326.2,387.1,326.3,383.8,326.3z" />
-    </g>
-    <h1 style="font-family: 'Quicksand'">Zardon Vision</h1>
-  </div>
+    <div>
+      <svg class="waves" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+        viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+        <defs>
+          <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+        </defs>
+        <g class="parallax">
+          <use href="#gentle-wave" x="48" y="0" />
+          <use href="#gentle-wave" x="48" y="3" />
+          <use href="#gentle-wave" x="48" y="5" />
+          <use href="#gentle-wave" x="48" y="7" />
+        </g>
+      </svg>
+    </div>
+  </header>
 
-  <!--Waves Container-->
-  <div>
-    <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-      viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
-      <defs>
-        <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
-      </defs>
-      <g class="parallax">
-        <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(255,255,255,0.7" />
-        <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(255,255,255,0.5)" />
-        <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(255,255,255,0.3)" />
-        <use xlink:href="#gentle-wave" x="48" y="7" fill="#fff" />
-      </g>
-    </svg>
-  </div>
-  <!--Waves end-->
+  <main>
+    <h2>My Story</h2>
+    <p>One afternoon at the library, I noticed a young boy struggling to read a novel. After talking with him, I learned
+      that he was visually impaired and had forgotten his glasses at home. That stuck with me, and I decided to build an
+      app that could help him and others like him.
+      Zardon Vision uses the phone's camera to read text and describe surroundings out loud. I designed it with large,
+      high-contrast buttons, and every screen announces itself when it opens, so it can be used without reading the
+      screen.
+    </p>
+    <h2>Object Recognition</h2>
+    <p>The user takes a photo, and the app uploads it to a Flask server running a ViT-GPT2 image captioning model built
+      with PyTorch and Hugging Face Transformers. The server sends back a one-sentence description, such as "a large body
+      of water with mountains", and the app reads it out loud.
+    </p>
+    <h2>Text Recognition</h2>
+    <p>The user scans a page with the document camera, which finds the edges of the page automatically. Apple's Vision
+      framework then recognizes the text on the device, with language correction turned on, and the app reads each page
+      out loud. It works on books, documents, and signs, and it does not need an internet connection.
+    </p>
+    <h2>Depth Perception</h2>
+    <p>Depth is perceived through disparity: each eye sees a slightly different view, and the brain uses the difference
+      to judge distance. The iPhone's TrueDepth camera works on a similar idea. The Depth Perception tab is my starting
+      point for using that data to help people sense how far away objects are.
+    </p>
+    <h2>Help Center</h2>
+    <p>The Human Help Center lists helpers and shows who is available. One tap starts a FaceTime call, and each helper
+      has a profile with their time zone and a short bio. The home screen also has a panic button and shortcuts to open
+      apps like Uber and Uber Eats.
+    </p>
+    <h2>Technologies</h2>
+    <p>
+      I built the app in SwiftUI, with UIKit for the camera. Text recognition uses Apple's Vision and VisionKit, and all
+      spoken feedback uses AVFoundation. Image captioning runs on a Python server with Flask, PyTorch, and Hugging Face
+      Transformers. This website is plain HTML and CSS.
+    </p>
+    <h2>Struggles</h2>
+    <p>
+      This was my first time doing Swift and app development. SwiftUI was still new and had gaps, especially around the
+      camera, so I used UIKit for those parts. Design was also hard: the app had to work for people who cannot rely on
+      seeing the screen, so I went through many layouts before settling on big buttons and spoken feedback.
+      I also tried training a facial recognition model with Create ML, but it overfit to its training data and was not
+      accurate enough to ship. That is on my list for next time.
+    </p>
+    <h2>Impact</h2>
+    <p>Zardon Vision makes written information and everyday surroundings easier to access
+      for people with low vision. It won 2nd place overall at MontyHacks VI.
+    </p>
+  </main>
 
-</div>
-<!--Header ends-->
+  <footer class="footer">
+    <div class="waves">
+      <div class="wave" id="wave1"></div>
+      <div class="wave" id="wave2"></div>
+      <div class="wave" id="wave3"></div>
+      <div class="wave" id="wave4"></div>
+    </div>
 
-<!--Content starts-->
-<div class="heading">
-  <h1>My Story</h1>
-  <p>One afternoon at the library, I noticed a young boy struggling to read a novel. After talking with him, I learned
-    that he was visually impaired and had forgotten his glasses at home. That stuck with me, and I decided to build an
-    app that could help him and others like him.
-    Zardon Vision uses the phone's camera to read text and describe surroundings out loud. I designed it with large,
-    high-contrast buttons, and every screen announces itself when it opens, so it can be used without reading the
-    screen.
-  </p>
-  <div></div>
-  <h1>Object Recognition</h1>
-  <p>The user takes a photo, and the app uploads it to a Flask server running a ViT-GPT2 image captioning model built
-    with PyTorch and Hugging Face Transformers. The server sends back a one-sentence description, such as "a large body
-    of water with mountains", and the app reads it out loud.
-  </p>
-  <div></div>
-  <h1>Text Recognition</h1>
-  <p>The user scans a page with the document camera, which finds the edges of the page automatically. Apple's Vision
-    framework then recognizes the text on the device, with language correction turned on, and the app reads each page
-    out loud. It works on books, documents, and signs, and it does not need an internet connection.
-  </p>
-  <div></div>
-  <h1>Depth Perception</h1>
-  <p>Depth is perceived through disparity: each eye sees a slightly different view, and the brain uses the difference
-    to judge distance. The iPhone's TrueDepth camera works on a similar idea. The Depth Perception tab is my starting
-    point for using that data to help people sense how far away objects are.
-  </p>
-  <div></div>
-  <h1>Help Center</h1>
-  <p>The Human Help Center lists helpers and shows who is available. One tap starts a FaceTime call, and each helper
-    has a profile with their time zone and a short bio. The home screen also has a panic button and shortcuts to open
-    apps like Uber and Uber Eats.
-  </p>
-  <div></div>
-  <h1>Technologies</h1>
-  <p>
-    I built the app in SwiftUI, with UIKit for the camera. Text recognition uses Apple's Vision and VisionKit, and all
-    spoken feedback uses AVFoundation. Image captioning runs on a Python server with Flask, PyTorch, and Hugging Face
-    Transformers. This website is plain HTML and CSS.
-  </p>
-  <div></div>
-  <h1>Struggles</h1>
-  <p>
-    This was my first time doing Swift and app development. SwiftUI was still new and had gaps, especially around the
-    camera, so I used UIKit for those parts. Design was also hard: the app had to work for people who cannot rely on
-    seeing the screen, so I went through many layouts before settling on big buttons and spoken feedback.
-    I also tried training a facial recognition model with Create ML, but it overfit to its training data and was not
-    accurate enough to ship. That is on my list for next time.
-  </p>
-  <h1>Impact</h1>
-  <p style="padding-bottom: 20px;">Zardon Vision makes written information and everyday surroundings easier to access
-    for people with low vision. It won 2nd place overall at MontyHacks VI.
-    <br>
-    <br>
-    <br>
-    <br>
-  </p>
-
-</div>
-<!--Content ends-->
-<footer class="footer">
-  <div class="waves">
-    <div class="wave" id="wave1"></div>
-    <div class="wave" id="wave2"></div>
-    <div class="wave" id="wave3"></div>
-    <div class="wave" id="wave4"></div>
-  </div>
-
-  <p>&copy; Zardon Vision by Alaap Joshi</p>
-</footer>
-<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <p>&copy; Zardon Vision by Alaap Joshi</p>
+  </footer>
+</body>
+</html>
