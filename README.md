@@ -1,131 +1,116 @@
 # Zardon Vision
 
-> An iOS assistant that reads text and describes scenes out loud for people with low vision.
+> An iOS app that reads printed text and describes photos aloud for people with low vision.
 
-![Swift](https://img.shields.io/badge/Swift-5-F05138?style=flat&logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS%2015%2B-0D96F6?style=flat&logo=apple&logoColor=white) ![License](https://img.shields.io/badge/license-MIT-blue?style=flat) ![MontyHacks VI](https://img.shields.io/badge/MontyHacks%20VI-2nd%20place%20overall-38BDF8?style=flat)
+![Swift](https://img.shields.io/badge/Swift-5-FA7343?style=flat&logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS%2015%2B-0D96F6?style=flat&logo=swift&logoColor=white) ![License](https://img.shields.io/badge/license-MIT-blue?style=flat)
 
 ![Project cover](docs/images/cover.png)
 
 ## About
-People with low vision often need help with everyday tasks like reading a page or knowing what is in front of them. Zardon Vision puts those tools in one app with large, high-contrast controls and spoken feedback on every screen. It combines on-device text recognition with a Python server that runs a ViT-GPT2 image captioning model, so a photo becomes a spoken sentence. Built solo for MontyHacks VI, where it won 2nd place overall ([Devpost](https://devpost.com/software/zardon-visiono)).
+
+Zardon Vision helps people with low vision read a page or hear a description of what they photograph. The app uses large, high-contrast controls and spoken navigation. Text recognition runs on the phone, while photo captions come from a Python server. Built for MontyHacks VI, where it placed second overall.
 
 ## Features
-- Reads printed text aloud by scanning pages with the document camera and running Apple's Vision text recognition on device.
-- Describes a photo out loud by sending it to a Flask server running a Hugging Face image captioning model.
-- Lets users FaceTime a helper from the Human Help Center, which shows who is available.
-- Announces each screen with text-to-speech when it opens.
-- Offers a panic button and quick-launch shortcuts to apps like Uber and Uber Eats from the home screen.
 
-## Voice control
-
-On Home, activate the large **Start listening** microphone button and allow speech recognition and microphone access. After the “Listening” confirmation, say one of these English commands:
-
-| Say | Opens |
-|---|---|
-| “Read text” or “Read” | Text reader |
-| “Describe” or “What's in front of me” | Scene description |
-| “Depth” or “How far” | Depth perception |
-| “Faces” or “Who is this” | Facial recognition |
-| “Home” | Home |
-
-The app confirms each command aloud and posts a VoiceOver announcement. Listening resumes after navigation. Say **“Stop listening”** from any tab or activate **Stop listening** on Home. Apple Speech processes commands on device where supported and may require a connection elsewhere. If access is denied, an announcement explains why and the regular controls remain available.
+- Scans printed pages with the document camera and reads recognized text aloud when you open a page.
+- Takes a photo, sends it to the captioning server, and speaks the returned caption.
+- Opens tools with English voice commands and confirms navigation through VoiceOver or text-to-speech.
+- Shows sample helper profiles with preset availability and opens FaceTime from the call controls.
 
 ## Gallery
+
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-1.png" alt="Zardon Vision home screen with large red buttons for Panic, Text Recognition, Object Recognition, and Human Help Center" /><br /><sub>Home screen with large, high-contrast controls</sub></td>
-    <td width="50%"><img src="docs/images/gallery-2.png" alt="Terminal showing the Flask server captioning a coastline photo as 'a large body of water with mountains'" /><br /><sub>Real output from the captioning server</sub></td>
+    <td width="50%"><img src="docs/images/gallery-1.png" alt="Home screen with large red buttons for text recognition, object recognition, and the Human Help Center" /><br /><sub>Home screen with large, high-contrast controls</sub></td>
+    <td width="50%"><img src="docs/images/gallery-2.png" alt="Terminal showing a caption for a coastline photo" /><br /><sub>Example caption from the Flask server</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-3.png" alt="Three-step flow: scan a page, recognize text with Apple Vision, read it aloud" /><br /><sub>How text recognition works, fully on device</sub></td>
-    <td width="50%"><img src="docs/images/gallery-4.png" alt="Human Help Center list of helpers with availability and FaceTime buttons" /><br /><sub>Human Help Center with sample helpers</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/images/gallery-5.png" alt="Helper profile screen with phone number, availability, time zone, bio, and a Call button" /><br /><sub>Helper profile with a one-tap Call button</sub></td>
-    <td width="50%"><img src="docs/images/gallery-6.png" alt="Architecture diagram connecting the iOS app to Apple Vision, the Flask server, ViT-GPT2, FaceTime, and AVSpeechSynthesizer" /><br /><sub>Architecture overview</sub></td>
+    <td width="50%"><img src="docs/images/gallery-3.png" alt="Diagram showing page capture, text recognition, and spoken output" /><br /><sub>Text recognition and read-aloud flow</sub></td>
+    <td width="50%"><img src="docs/images/gallery-6.png" alt="Diagram linking the iOS app to Apple Vision, Flask, ViT-GPT2, speech synthesis, and FaceTime" /><br /><sub>App and server architecture</sub></td>
   </tr>
 </table>
 
 ## Tech Stack
+
 | Layer | Technology |
 |---|---|
-| Frontend | Swift, SwiftUI, Vision, VisionKit, AVFoundation (AVSpeechSynthesizer) |
-| Backend | Python, Flask |
-| ML | PyTorch, Hugging Face Transformers ([nlpconnect/vit-gpt2-image-captioning](https://huggingface.co/nlpconnect/vit-gpt2-image-captioning)) |
+| iOS app | Swift 5, SwiftUI, VisionKit document camera, Vision text recognition |
+| Speech | Apple Speech, VoiceOver announcements, AVFoundation speech synthesis |
+| Captioning server | Python, Flask, Pillow, PyTorch, Hugging Face Transformers (ViT-GPT2) |
 | Website | HTML, CSS |
 | Tools | Xcode |
 
 ## Getting Started
 
 ### Prerequisites
-- macOS with Xcode 14+
-- An iPhone running iOS 15+ (the camera features need a real device, not the simulator)
-- Python 3.9+ for the captioning server
-- The iPhone and the computer running the server on the same Wi-Fi network
+
+- A Mac with Xcode and a physical iPhone running iOS 15 or later for the camera features
+- Python 3 with `venv` and `pip` for the captioning server
+- A local network shared by the iPhone and the server, plus a connection to download the model on first launch
 
 ### Installation
+
 ~~~bash
-git clone https://github.com/alaapjoshi/zardon-vision.git
-cd zardon-vision/server
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+git clone https://github.com/alaapjoshi/Zardon-Vision.git
+cd Zardon-Vision
+python3 -m venv server/.venv
+source server/.venv/bin/activate
+python -m pip install -r server/requirements.txt
 ~~~
 
 ### Usage
-1. Start the captioning server. The first run downloads the model (about 1 GB).
-   ~~~bash
-   python server.py
-   ~~~
-   When it prints `Running on http://<your-ip>:20100`, it is ready. You can test it without the app:
-   ~~~bash
-   curl -F "file=@photo.jpg" http://127.0.0.1:20100/saveimage
-   # a large body of water with mountains
-   ~~~
-2. Open `ios/Zardon Vision.xcodeproj` in Xcode.
-3. In `ios/Zardon Vision/Describe/CameraView.swift`, change the IP address in the server URL to your computer's local IP.
-4. Pick your signing team under Signing & Capabilities, connect your iPhone, and press Run.
-5. Turn your ringer on. Each screen speaks its name when it opens. Use the OCR tab to scan text, or the Object Rec tab to take a photo and hear a description.
 
-The landing page is static. Open `website/index.html` in a browser to view it.
+Start the captioning server from the repository root with the virtual environment active.
+
+~~~bash
+python server/server.py
+~~~
+
+Open `ios/Zardon Vision.xcodeproj` in Xcode. In [CameraView.swift](ios/Zardon%20Vision/Describe/CameraView.swift), set the URL host to the server computer's local IP address and keep port `20100` and path `/saveimage`. Select your signing team and connected iPhone, then press Run. The app's current endpoint uses HTTP. If App Transport Security blocks the request for your setup, configure the app to use an HTTPS endpoint.
+
+- **Read a page.** Open **OCR**, tap **Scan**, capture a page, and open the recognized text to hear it.
+- **Describe a photo.** Open **Object Rec**, tap **Take Photo**, and allow camera access. The app reads the caption when the server responds.
+- **Navigate by voice.** On **Home**, tap **Start listening** and allow microphone and speech recognition access. Say “Read text,” “Describe,” or “Home.” “Depth” opens a tab that attempts to launch an external app, and “Faces” opens a placeholder. Say “Stop listening” to turn off voice navigation.
+
+Open `website/index.html` in a browser to view the static project site.
 
 ## Project Structure
+
 ~~~text
-zardon-vision/
-  ios/          # Xcode project and SwiftUI source for the iPhone app
-  server/       # Flask server that captions photos with ViT-GPT2
-  website/      # Static landing page (HTML/CSS)
-  docs/images/  # README cover and gallery images, with HTML sources in src/
+Zardon-Vision/
+  ios/                     # Xcode project and SwiftUI app
+  server/server.py         # Flask upload endpoint and captioning model
+  server/requirements.txt  # Python dependencies
+  website/                 # Static project site
+  docs/images/             # Cover and gallery assets
 ~~~
 
 ## How It Works
-The app is a SwiftUI tab view with a screen for each tool. Text recognition stays on the phone: VisionKit's document camera captures pages, and a `VNRecognizeTextRequest` (accurate mode, with language correction) turns each page into text that `AVSpeechSynthesizer` reads aloud. Object recognition sends the photo as a multipart POST to the Flask server. The server runs the ViT encoder and GPT-2 decoder with beam search (4 beams, max 16 tokens) and returns a one-line caption, which the app speaks. The Human Help Center opens `facetime://` links to call a helper.
 
 ~~~mermaid
 flowchart LR
-    subgraph App[iOS app]
-        OCR[Text Recognition]
-        OBJ[Object Recognition]
-        HELP[Human Help Center]
-    end
-    OCR -->|scanned pages| VISION[Apple Vision OCR]
-    OBJ -->|POST /saveimage| FLASK[Flask server]
-    FLASK --> MODEL[ViT-GPT2 captioning]
-    MODEL -->|caption| FLASK
-    FLASK -->|caption text| TTS[AVSpeechSynthesizer]
-    VISION -->|recognized text| TTS
-    HELP -->|facetime://| FT[FaceTime]
+  Scan[VisionKit document camera] --> OCR[Apple Vision text recognition]
+  OCR --> Speech[AVSpeechSynthesizer]
+  Photo[Photo capture] -->|POST /saveimage| Flask[Flask server]
+  Flask --> Model[ViT-GPT2 image captioning]
+  Model -->|Caption returned to app| Speech
+  Mic[Apple Speech] --> Tabs[SwiftUI tab selection]
 ~~~
 
+The text reader uses `VNRecognizeTextRequest` in accurate mode with language correction. The photo tool sends a JPEG as a multipart form upload. Flask saves the upload, runs the model with four beams and a maximum generation length of 16 tokens, then returns the caption as plain text. Voice navigation matches recognized phrases to tabs and resumes listening after the spoken confirmation.
+
 ## Future Improvements
-- Finish the facial recognition tab with a Create ML model that recognizes saved faces.
-- Run image captioning on device with Core ML so the app works without a server.
-- Make the server address a setting instead of a hard-coded IP.
-- Connect the panic button to real alerts, such as texting emergency contacts.
+
+- Make the captioning endpoint configurable and support HTTPS.
+- Replace the single server-side upload path so simultaneous requests can process their own photos.
+- Add depth measurement within the app.
+- Implement the facial recognition screen.
 
 ## Author
-**Alaap Joshi** - Computer Science + Cognitive Science, Rutgers University-New Brunswick
+
+**Alaap Joshi** - Computer Science + Data Science, Rutgers University-New Brunswick
 [GitHub](https://github.com/alaapjoshi) | [LinkedIn](https://linkedin.com/in/alaapjoshi)
 
 ## License
+
 MIT. See [LICENSE](LICENSE).
