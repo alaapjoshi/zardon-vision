@@ -2,7 +2,7 @@
 
 > An iOS app that reads printed text and describes photos aloud for people with low vision.
 
-![Swift](https://img.shields.io/badge/Swift-5-FA7343?style=flat&logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS%2015%2B-0D96F6?style=flat&logo=swift&logoColor=white) ![License](https://img.shields.io/badge/license-MIT-blue?style=flat)
+![Swift](https://img.shields.io/badge/Swift-5-FA7343?style=flat&logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS%2015%2B-0D96F6?style=flat&logo=swift&logoColor=white) ![Python](https://img.shields.io/badge/Python-Flask-3776AB?style=flat&logo=python&logoColor=white) ![License](https://img.shields.io/badge/license-MIT-blue?style=flat)
 
 ![Project cover](docs/images/cover.png)
 
@@ -21,12 +21,16 @@ Zardon Vision helps people with low vision read a page or hear a description of 
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-1.png" alt="Home screen with large red buttons for text recognition, object recognition, and the Human Help Center" /><br /><sub>Home screen with large, high-contrast controls</sub></td>
-    <td width="50%"><img src="docs/images/gallery-2.png" alt="Terminal showing a caption for a coastline photo" /><br /><sub>Example caption from the Flask server</sub></td>
+    <td width="50%"><img src="docs/images/gallery-1.png" alt="Zardon Vision home screen with large red buttons for Panic, Text Recognition, Object Recognition, and Human Help Center" /><br /><sub>Home screen with large, high-contrast buttons and a tab bar</sub></td>
+    <td width="50%"><img src="docs/images/gallery-2.png" alt="Terminal running python server.py, then a curl upload of coast.jpg returning the caption a large body of water with mountains" /><br /><sub>Server started, then a photo uploaded with curl and a caption returned</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-3.png" alt="Diagram showing page capture, text recognition, and spoken output" /><br /><sub>Text recognition and read-aloud flow</sub></td>
-    <td width="50%"><img src="docs/images/gallery-6.png" alt="Diagram linking the iOS app to Apple Vision, Flask, ViT-GPT2, speech synthesis, and FaceTime" /><br /><sub>App and server architecture</sub></td>
+    <td width="50%"><img src="docs/images/gallery-3.png" alt="Three steps: Scan with the VisionKit document camera, Recognize with Apple Vision, Read aloud with an en-US voice" /><br /><sub>Scan, recognize, and read aloud, all on the phone</sub></td>
+    <td width="50%"><img src="docs/images/gallery-4.png" alt="Human Help Center list of six sample helpers, two marked Not available, with video icons for the rest" /><br /><sub>Human Help Center listing sample helpers and their availability</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/gallery-5.png" alt="Profile for the sample helper Bob Johnson with availability, time zone, bio, hobbies, social handle, and a Call button" /><br /><sub>A sample helper profile with a Call button</sub></td>
+    <td width="50%"><img src="docs/images/gallery-6.png" alt="Architecture diagram linking the iOS app to Apple Vision, the Flask server with ViT-GPT2, FaceTime, and AVSpeechSynthesizer" /><br /><sub>How the app, the captioning server, and speech fit together</sub></td>
   </tr>
 </table>
 
@@ -78,11 +82,13 @@ Open `website/index.html` in a browser to view the static project site.
 
 ~~~text
 Zardon-Vision/
-  ios/                     # Xcode project and SwiftUI app
+  ios/Zardon Vision/       # SwiftUI app: Home, Text, Describe, Facetime, Depth, Facial Recognition, VoiceCommands.swift
+  ios/Zardon Vision.xcodeproj
   server/server.py         # Flask upload endpoint and captioning model
   server/requirements.txt  # Python dependencies
   website/                 # Static project site
-  docs/images/             # Cover and gallery assets
+  docs/images/             # Cover and gallery images (sources in docs/images/src)
+  LICENSE                  # MIT license
 ~~~
 
 ## How It Works
