@@ -1,21 +1,15 @@
-# Zardon Vision
+<p align="center"><img src="docs/images/banner.png" alt="Zardon Vision, second place overall at MontyHacks VI"></p>
 
-> An iOS app that reads printed text and describes photos aloud for people with low vision.
+Zardon Vision is an iOS app that reads printed text and describes photos aloud for people with low vision.
 
 ![Swift](https://img.shields.io/badge/Swift-5-FA7343?style=flat&logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS%2015%2B-0D96F6?style=flat&logo=swift&logoColor=white) ![Python](https://img.shields.io/badge/Python-Flask-3776AB?style=flat&logo=python&logoColor=white) ![License](https://img.shields.io/badge/license-MIT-blue?style=flat)
 
-![Project cover](docs/images/cover.png)
+## Highlights
 
-## About
-
-Zardon Vision helps people with low vision read a page or hear a description of what they photograph. The app uses large, high-contrast controls and spoken navigation. Text recognition runs on the phone, while photo captions come from a Python server. Built for MontyHacks VI, where it placed second overall.
-
-## Features
-
-- Scans printed pages with the document camera and reads recognized text aloud when you open a page.
-- Takes a photo, sends it to the captioning server, and speaks the returned caption.
-- Opens tools with English voice commands and confirms navigation through VoiceOver or text-to-speech.
-- Shows sample helper profiles with preset availability and opens FaceTime from the call controls.
+- **2nd overall** at MontyHacks VI.
+- **1,319 lines of Swift** implement the iOS app, including on-device document scanning and text-to-speech.
+- **6 voice actions** open Home, OCR, Object Rec, Depth, or Faces, or stop listening.
+- **Spoken photo captions** use a ViT-GPT2 model served by Flask.
 
 ## Gallery
 
@@ -34,64 +28,7 @@ Zardon Vision helps people with low vision read a page or hear a description of 
   </tr>
 </table>
 
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| iOS app | Swift 5, SwiftUI, VisionKit document camera, Vision text recognition |
-| Speech | Apple Speech, VoiceOver announcements, AVFoundation speech synthesis |
-| Captioning server | Python, Flask, Pillow, PyTorch, Hugging Face Transformers (ViT-GPT2) |
-| Website | HTML, CSS |
-| Tools | Xcode |
-
-## Getting Started
-
-### Prerequisites
-
-- A Mac with Xcode and a physical iPhone running iOS 15 or later for the camera features
-- Python 3 with `venv` and `pip` for the captioning server
-- A local network shared by the iPhone and the server, plus a connection to download the model on first launch
-
-### Installation
-
-~~~bash
-git clone https://github.com/alaapjoshi/Zardon-Vision.git
-cd Zardon-Vision
-python3 -m venv server/.venv
-source server/.venv/bin/activate
-python -m pip install -r server/requirements.txt
-~~~
-
-### Usage
-
-Start the captioning server from the repository root with the virtual environment active.
-
-~~~bash
-python server/server.py
-~~~
-
-Open `ios/Zardon Vision.xcodeproj` in Xcode. In [CameraView.swift](ios/Zardon%20Vision/Describe/CameraView.swift), set the URL host to the server computer's local IP address and keep port `20100` and path `/saveimage`. Select your signing team and connected iPhone, then press Run. The app's current endpoint uses HTTP. If App Transport Security blocks the request for your setup, configure the app to use an HTTPS endpoint.
-
-- **Read a page.** Open **OCR**, tap **Scan**, capture a page, and open the recognized text to hear it.
-- **Describe a photo.** Open **Object Rec**, tap **Take Photo**, and allow camera access. The app reads the caption when the server responds.
-- **Navigate by voice.** On **Home**, tap **Start listening** and allow microphone and speech recognition access. Say “Read text,” “Describe,” or “Home.” “Depth” opens a tab that attempts to launch an external app, and “Faces” opens a placeholder. Say “Stop listening” to turn off voice navigation.
-
-Open `website/index.html` in a browser to view the static project site.
-
-## Project Structure
-
-~~~text
-Zardon-Vision/
-  ios/Zardon Vision/       # SwiftUI app: Home, Text, Describe, Facetime, Depth, Facial Recognition, VoiceCommands.swift
-  ios/Zardon Vision.xcodeproj
-  server/server.py         # Flask upload endpoint and captioning model
-  server/requirements.txt  # Python dependencies
-  website/                 # Static project site
-  docs/images/             # Cover and gallery images (sources in docs/images/src)
-  LICENSE                  # MIT license
-~~~
-
-## How It Works
+## How it works
 
 ~~~mermaid
 flowchart LR
@@ -103,20 +40,49 @@ flowchart LR
   Mic[Apple Speech] --> Tabs[SwiftUI tab selection]
 ~~~
 
-The text reader uses `VNRecognizeTextRequest` in accurate mode with language correction. The photo tool sends a JPEG as a multipart form upload. Flask saves the upload, runs the model with four beams and a maximum generation length of 16 tokens, then returns the caption as plain text. Voice navigation matches recognized phrases to tabs and resumes listening after the spoken confirmation.
+VisionKit scans pages, Apple Vision recognizes the text on the phone, and AVFoundation reads the selected page aloud. For photo descriptions, the app uploads a JPEG to Flask and speaks the caption returned by ViT-GPT2. Apple Speech recognizes English commands, and the app confirms navigation with VoiceOver or speech synthesis.
 
-## Future Improvements
+## Run it
 
-- Make the captioning endpoint configurable and support HTTPS.
-- Replace the single server-side upload path so simultaneous requests can process their own photos.
-- Add depth measurement within the app.
-- Implement the facial recognition screen.
+Use a Mac with Xcode, a physical iPhone running iOS 15 or later, and Python 3 with `venv` and `pip`. Connect the iPhone and server to the same local network. The server downloads the captioning model on first launch.
+
+From the repository root, install the dependencies and start the server.
+
+```bash
+python3 -m venv server/.venv
+source server/.venv/bin/activate
+python -m pip install -r server/requirements.txt
+python server/server.py
+```
+
+Open `ios/Zardon Vision.xcodeproj` in Xcode. Set the host in [CameraView.swift](ios/Zardon%20Vision/Describe/CameraView.swift) to the server computer’s local IP address and keep port `20100` and path `/saveimage`. Select your signing team and connected iPhone, then press **Run**.
+
+- **OCR:** Tap **Scan**, capture a page, then open the recognized text to hear it.
+- **Object Rec:** Tap **Take Photo** and allow camera access. The app reads the caption when the server responds.
+- **Home:** Tap **Start listening**, grant microphone and speech recognition permissions, and try “Read text,” “Describe,” or “Home.”
+
+Open [website/index.html](website/index.html) to view the static project site.
+
+## Stack
+
+| Layer | Technology |
+|---|---|
+| iOS | Swift 5, SwiftUI, VisionKit, Apple Vision |
+| Speech | Apple Speech, VoiceOver, AVFoundation |
+| Captioning | Python, Flask, Pillow, PyTorch, Hugging Face Transformers (ViT-GPT2) |
+| Website | HTML, CSS |
+
+## Notes
+
+- Photo captioning requires the Flask server. The app uses a hard-coded HTTP endpoint. If App Transport Security blocks the request, configure an HTTPS endpoint.
+- The server stores uploads at a shared path, so simultaneous requests can overwrite each other’s photos.
+- The Human Help Center uses sample contacts and preset availability. Call controls attempt to open FaceTime with a sample number.
+- Depth attempts to launch TrueDepth Streamer. Faces is a placeholder.
 
 ## Author
 
-**Alaap Joshi** - Computer Science + Data Science, Rutgers University-New Brunswick
-[GitHub](https://github.com/alaapjoshi) | [LinkedIn](https://linkedin.com/in/alaapjoshi)
+Alaap Joshi · [GitHub](https://github.com/alaapjoshi) · [LinkedIn](https://linkedin.com/in/alaapjoshi)
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE)

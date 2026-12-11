@@ -1,0 +1,27 @@
+{
+  "title": "Zardon Vision",
+  "eyebrow": "MontyHacks VI",
+  "tagline": "Reads printed text and describes photos aloud for people with low vision.",
+  "chips": [
+    "Swift",
+    "SwiftUI",
+    "Flask",
+    "ViT-GPT2"
+  ],
+  "accent": "#38BDF8",
+  "stats": [
+    [
+      "2nd",
+      "Overall at MontyHacks VI"
+    ],
+    [
+      "1,319",
+      "Lines of Swift"
+    ],
+    [
+      "6",
+      "Voice actions"
+    ]
+  ],
+  "shot": "/Users/alaapjoshi/Developer/readme-redo/zardon-vision/docs/images/src/assets/app-home.png"
+}
